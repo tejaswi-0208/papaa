@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Papa ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#16070d,#2b0d19);
+overflow:hidden;
+}
+
+/* Glow Background */
+body::before{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:#ff8fc0;
+filter:blur(170px);
+opacity:.18;
+animation:glow 8s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{transform:translate(-150px,-100px);}
+to{transform:translate(150px,100px);}
+}
+
+/* Button */
+#btn{
+padding:14px 28px;
+border:none;
+border-radius:40px;
+background:#ff9ecb;
+color:#000;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 20px #ff9ecb;
+transition:.3s;
+}
+
+#btn:hover{
+transform:scale(1.08);
+}
+
+/* Card */
+.card{
+position:absolute;
+width:380px;
+padding:30px;
+border-radius:25px;
+text-align:center;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 0 30px rgba(255,158,203,.35);
+
+opacity:0;
+transform:scale(.8);
+transition:1s;
+pointer-events:none;
+}
+
+.card.show{
+opacity:1;
+transform:scale(1);
+pointer-events:auto;
+}
+
+/* Photo */
+.photo{
+width:240px;
+height:240px;
+margin:auto;
+border-radius:20px;
+overflow:hidden;
+border:4px solid #ff9ecb;
+box-shadow:0 0 20px #ff9ecb;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.photo:hover img{
+transform:scale(1.08);
+}
+
+h1{
+margin-top:20px;
+color:#ffb6d8;
+font-size:30px;
+}
+
+p{
+margin-top:15px;
+color:white;
+line-height:28px;
+font-size:15px;
+}
+
+h3{
+margin-top:25px;
+color:#ff9ecb;
+font-weight:normal;
+}
+</style>
+
+</head>
+
+<body>
+
+<button id="btn">🎁 Open Surprise</button>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="card" id="card">
+
+<div class="photo">
+<img src="C:\Users\Hp\OneDrive\Pictures\Screenshots\Screenshot 2026-06-30 224946.png" alt="Papa">
+</div>
+
+<h1>🎂 Happy Birthday Papa 🎂</h1>
+
+<p>
+
+You are my first hero,<br>
+my greatest strength,<br>
+and my biggest inspiration.<br><br>
+
+May God bless you with<br>
+good health, happiness,<br>
+success and a beautiful smile forever.
+
+</p>
+
+<h3>❤️ With Love ❤️<br>— Tejaswi</h3>
+
+</div>
+
+<script>
+
+const btn=document.getElementById("btn");
+const card=document.getElementById("card");
+const music=document.getElementById("music");
+
+btn.onclick=function(){
+
+btn.style.display="none";
+
+card.classList.add("show");
+
+music.play().catch(()=>{});
+
+}
+
+</script>
+
+</body>
+</html>
